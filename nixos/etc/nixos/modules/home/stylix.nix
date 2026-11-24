@@ -23,7 +23,6 @@
             enable = true;
           };
         };
-        floorp.profileNames = [ "default" ];
       };
     };
   };
