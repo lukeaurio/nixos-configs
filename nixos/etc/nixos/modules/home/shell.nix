@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.homeManager.shell = {
+  flake.modules.homeManager.shell = { pkgs, ... }: {
     # MyNixOS documents initContent as content added to .zshrc:
     # https://mynixos.com/home-manager/option/programs.zsh.initContent
     programs.zsh = {
@@ -82,6 +82,10 @@
     };
     programs.git = {
       enable = true;
+      hooks.commit-msg = pkgs.writeShellScript "remove-coauthors" ''
+        set -eu
+        ${pkgs.gnused}/bin/sed -i '/^[[:blank:]]*Co-authored-by[[:blank:]]*:/Id' -- "$1"
+      '';
       lfs = {
         enable = true;
         skipSmudge = true;
