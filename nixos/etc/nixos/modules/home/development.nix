@@ -97,7 +97,10 @@
       programs.vscode = {
         enable = true;
         mutableExtensionsDir = false;
+        profiles."Dark Modern".mutableUserSettings = true;
         profiles.default = {
+          # Allow UI edits; Home Manager reapplies declared settings on activation.
+          mutableUserSettings = true;
           enableUpdateCheck = false;
           enableExtensionUpdateCheck = false;
           userSettings = {
