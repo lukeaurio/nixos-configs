@@ -108,11 +108,12 @@
             "git.mergeEditor" = true;
             "editor.formatOnSave" = true;
             "editor.formatOnPaste" = true;
-            "editor.minimap.enabled" = true;
+            "editor.minimap.enabled" = false;
             "editor.stickyScroll.enabled" = true;
             "extensions.autoUpdate" = false;
             "update.mode" = "none";
             "files.autoSave" = "onFocusChange";
+            "platformio-ide.useBuiltinPIOCore" = false;
             "[markdown]"."editor.quickSuggestions" = true;
             "markdown.editor.pasteUrlAsFormattedLink.enabled" = "smart";
             "markdown.validate.enabled" = true;
@@ -130,7 +131,17 @@
             platformio.platformio-ide
             budparr.language-hugo-vscode
             rust-lang.rust-analyzer
-            ms-vscode.cpptools
+            (ms-vscode.cpptools.overrideAttrs (old: {
+              postFixup = (old.postFixup or "") + ''
+
+                # VS Code cannot fix the new server's permissions in the Nix store.
+                bin="$out/$installPrefix/bin"
+                if [ -f "$bin/cpptools-srv2" ]; then
+                  chmod +x "$bin/cpptools-srv2"
+                  patchelf --set-interpreter "$bin/libc.so" "$bin/cpptools-srv2"
+                fi
+              '';
+            }))
             ms-vscode.cpptools-extension-pack
             sst-dev.opencode
             github.vscode-github-actions
