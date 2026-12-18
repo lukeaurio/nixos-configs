@@ -1,5 +1,4 @@
-{ inputs, ... }:
-{
+{inputs, ...}: {
   flake.modules.homeManager.ai = {
     xdg.configFile = {
       "opencode/commands" = {
@@ -61,6 +60,25 @@
           - never run infrastructure commands without confirmation (tofu or terraform apply, nix upgrades other than updating flake locks and evaluation)
           - if building variables, always make sure to write input validation and error handling
         '';
+        web = {
+          enable = true;
+          extraArgs = [
+            "--hostname"
+            "0.0.0.0"
+            "--port"
+            "4096"
+            "--mdns"
+            "--cors"
+            "https://opencode.lukeaurio.net"
+            "--cors"
+            "https://opencode.willberto.biz"
+            "--cors"
+            "http://localhost:3000"
+            "--print-logs"
+            "--log-level"
+            "DEBUG"
+          ];
+        };
         settings = {
           autoshare = false;
           autoupdate = true;

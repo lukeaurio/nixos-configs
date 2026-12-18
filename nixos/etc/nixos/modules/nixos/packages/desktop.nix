@@ -22,8 +22,6 @@
 
       orca-slicer
       gimp
-      via
-      vial
       libreoffice-qt
       hunspell
       hunspellDicts.en_US

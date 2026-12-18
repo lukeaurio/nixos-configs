@@ -1,13 +1,15 @@
-{ ... }:
-{
+{...}: {
   flake.modules.homeManager.desktop = {
     programs.nixcord = {
       enable = true;
       discord = {
-        enable = true;
+        electron = {
+          enable = true;
+        };
         vencord = {
           enable = true;
         };
+        equicord.enable = false;
       };
     };
   };
