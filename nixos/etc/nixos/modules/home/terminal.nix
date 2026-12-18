@@ -184,7 +184,6 @@
           ];
         };
       };
-
       oh-my-posh = {
         enable = true;
         enableZshIntegration = true;
@@ -192,14 +191,11 @@
           builtins.unsafeDiscardStringContext ''
             {
               "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
-              "pallete": {
-                "bg0": "${colors.base00}"
-              };
               "blocks": [{
                 "alignment": "left",
                 "segments": [
                   {"background":"${colors.base01}","foreground":"${colors.base0D}","leading_diamond":"\ue0b6","properties":{"style":"fish","full_length_dirs":1,"dir_length":3},"style":"diamond","template":" \ue5ff {{ .Path }} ","trailing_diamond":"\ue0b0","type":"path"},
-                  {"background":"${colors.base01}","foreground":"${colors.base0D}","powerline_symbol":"\ue0b0","properties":{"fetch_upstream_icon":true,"fetch_status":true,"fetch_stash_count""true},"style":"powerline","template":" {{ .UpstreamIcon }}{{ .HEAD }}{{ if gt .StashCount 0 }} \ueb4b {{ .StashCount }}{{ end }} ","type":"git"},
+                  {"background":"${colors.base01}","foreground":"${colors.base0D}","powerline_symbol":"\ue0b0","properties":{"fetch_upstream_icon":true,"fetch_status":true,"fetch_stash_count":true},"style":"powerline","template":" {{ .UpstreamIcon }}{{ .HEAD }}{{ if gt .StashCount 0 }} \ueb4b {{ .StashCount }}{{ end }} ","type":"git"},
                   {"background":"${colors.base0D}","foreground":"${colors.base05}","powerline_symbol":"\ue0b0","properties":{"parse_kubeconfig":true},"style":"powerline","template":" \u2388 {{ .Context }} :: {{ if .Namespace }}{{ .Namespace }}{{ else }}default{{ end }} ","type":"kubectl"},
                   {"background":"${colors.base0E}","foreground":"${colors.base05}","powerline_symbol":"\ue0b0","properties":{"command":"terraform"},"style":"powerline","template":" \ue69a TF {{ .WorkspaceName }} ","type":"terraform"},
                   {"background":"${colors.base0E}","foreground":"${colors.base05}","powerline_symbol":"\ue0b0","properties":{"command":"tofu"},"style":"powerline","template":" \ue69a Tofu {{ .WorkspaceName }} ","type":"terraform"},
