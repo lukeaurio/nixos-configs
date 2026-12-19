@@ -1,5 +1,4 @@
-{ ... }:
-{
+{...}: {
   # Every file imported here is a flake-parts module. It either defines a
   # feature aspect or describes how aspects become a concrete host.
   imports = [
@@ -23,7 +22,7 @@
     ./home/shell.nix
     ./home/terminal.nix
     ./home/development.nix
-    ./home/desktop.nix
+    ./home/chat.nix
     ./home/stylix.nix
     ./users/willberto.nix
     ./hosts/framework-nixos.nix
