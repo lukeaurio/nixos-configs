@@ -40,7 +40,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sable-next = {
-      url = "git+https://git.sable.moe/SableClient/sable-next";
+      url = "git+https://git.sable.moe/SableClient/sable-next?tag=26.12.3";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
