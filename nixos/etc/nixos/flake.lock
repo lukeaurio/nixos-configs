@@ -397,7 +397,28 @@
         "nix-vscode-extensions": "nix-vscode-extensions",
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs",
+        "sable-next": "sable-next",
         "stylix": "stylix"
+      }
+    },
+    "sable-next": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797718653,
+        "narHash": "sha256-EJjQ9uhrYNCWCO4Ucfy3Ug0tqElweMIOeNycB7eUUR8=",
+        "ref": "refs/heads/main",
+        "rev": "bcc370f22bff03d960f09985168386b1b3f2e636",
+        "revCount": 9666,
+        "type": "git",
+        "url": "https://git.sable.moe/SableClient/sable-next"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.sable.moe/SableClient/sable-next"
       }
     },
     "stylix": {
