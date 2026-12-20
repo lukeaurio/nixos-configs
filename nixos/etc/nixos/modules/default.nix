@@ -8,7 +8,6 @@
     ./nixos/audio.nix
     ./nixos/peripherals.nix
     ./nixos/home-manager.nix
-    ./nixos/sable.nix
     ./nixos/steam.nix
     ./nixos/stylix.nix
     ./nixos/vscode-marketplace.nix

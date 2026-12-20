@@ -1,6 +1,7 @@
 {...}: {
   flake.modules.homeManager.terminal = {
     config,
+    lib,
     pkgs,
     ...
   }: let
@@ -187,7 +188,7 @@
       oh-my-posh = {
         enable = true;
         enableZshIntegration = true;
-        settings = builtins.fromJSON (
+        settings = lib.mkIf (config.stylix.enable or false) (builtins.fromJSON (
           builtins.unsafeDiscardStringContext ''
             {
               "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
@@ -208,7 +209,7 @@
               "version": 3
             }
           ''
-        );
+        ));
       };
 
       ghostty = {

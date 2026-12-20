@@ -9,7 +9,7 @@
       shell
       terminal
       development
-      desktop
+      chat
       stylix
     ];
   };

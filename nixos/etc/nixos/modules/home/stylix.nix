@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.homeManager.stylix = {
+  flake.modules.homeManager.stylix = {lib, osConfig, ...}: lib.optionalAttrs (osConfig.stylix.enable or false) {
     stylix = {
       enable = true;
       targets = {
