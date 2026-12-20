@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    #opencode plugins
     caveman = {
       url = "github:JuliusBrussee/caveman";
       flake = false;
@@ -11,22 +12,22 @@
       url = "github:jgraph/drawio-mcp";
       flake = false;
     };
+    #Nix Essentials
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
-
     home-manager = {
       url = "github:nix-community/home-manager"; # "github:lukeaurio/home-manager/feat/ptyxis/UpdatePaletteDefinitions";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    lazyvim = {
-      url = "github:pfassina/lazyvim-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     stylix = {
       url = "github:nix-community/stylix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    #Program Flakes
+    lazyvim = {
+      url = "github:pfassina/lazyvim-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixcord = {
@@ -36,6 +37,10 @@
     };
     nix-vscode-extensions = {
       url = "github:nix-community/nix-vscode-extensions";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    sable-next = {
+      url = "git+https://git.sable.moe/SableClient/sable-next";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

@@ -33,6 +33,7 @@
         packages-citrix
         packages-desktop
         packages-development
+        sable
         steam
         vscode-marketplace
         stylix
